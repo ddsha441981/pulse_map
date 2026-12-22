@@ -49,7 +49,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   [validation log](evaluation/PROGRESS.md). No universal performance improvement
   or physical-MCU timing claim is made.
 
-Prepared locally; publication and remote CI status are separate from these checks.
+Local checks are separate from remote CI and publication: GitHub tag and release
+2026-10-10; crates.io publish 2026-12-17.
 
 ---
 
