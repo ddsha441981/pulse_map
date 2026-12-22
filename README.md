@@ -110,7 +110,7 @@ Raw/typed maps allocate 128 bytes per bucket: 64 for the bucket plus 64 for four
 TTL records. Inline insert/get/remove make no further heap allocations. Concurrent
 lookups currently copy value bytes into a temporary vector, including inline hits.
 
-The v0.6.6 candidate's access queue uses two `usize` atomics per event. On x86_64,
+The v0.6.6 access queue uses two `usize` atomics per event. On x86_64,
 4,096 events cost 64 KiB per Concurrent map (1 MiB over 16 shards), plus locks and
 map storage. This is **48 KiB/map more than v0.6.5**, paid for sequence-tagged reuse.
 
@@ -121,8 +121,8 @@ General-purpose read-heavy throughput often favours QuickCache in our measuremen
 
 ### Benchmarks and evidence
 
-[`evaluation/`](evaluation/README.md) runs the exact published v0.6.5 baseline and
-local candidate in one optimized executable with pinned competitors. It reports:
+[`evaluation/`](evaluation/README.md) runs the published v0.6.5 baseline and the
+v0.6.6 release in one optimized executable with pinned competitors. It reports:
 
 - equal actual nominal capacities and identical seeded traces;
 - read/write counts, resident entries and matching u32/u32 or u64/u64 payloads;
@@ -130,18 +130,18 @@ local candidate in one optimized executable with pinned competitors. It reports:
 - 1/4/8-thread throughput and fresh-process RSS with both slot/resident denominators.
 
 See [baseline](evaluation/BASELINE.md), [ticket evidence](evaluation/PROGRESS.md),
-and [raw paired candidate results](evaluation/results/after-correctness/).
+and [raw paired v0.6.6 results](evaluation/results/after-correctness/).
 All performance/RSS figures here are **host measurements**, not MCU timings.
 Historical v0.6.2 headline speed/memory rankings are superseded by versioned results:
 some old harnesses used rounded, unequal capacities and nominal-entry denominators.
-Correctness fixes can add overhead; the candidate is not universally faster.
+Correctness fixes can add overhead; v0.6.6 is not universally faster.
 
 **T05 paired capture:** [full report](evaluation/results/t05-full/report.md),
 65,536 nominal slots, three seeds, all trials included. Deterministic hits/residents
 match v0.6.5 on all 63 paired hit-rate rows; the larger-shard fix raises residency
 from 821,839 to 967,051 on the separate 1M-key boundary probe.
 
-| Trace, u64/u64 | Candidate typed hit rate | LRU | QuickCache |
+| Trace, u64/u64 | v0.6.6 typed hit rate | LRU | QuickCache |
 |---|---:|---:|---:|
 | Zipf .99 | 73.26% | 71.69% | 74.57% |
 | Repeated 3×capacity scan | 23.05% | 0.00% | 30.29% |
