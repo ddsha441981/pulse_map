@@ -1,9 +1,14 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ddsha441981/pulse_map/main/assets/branding/logo.png" alt="PulseMap logo" width="200">
+</p>
+
 # PulseMap
 
 A fixed-capacity Rust cache with bucket-local LFU+LRU eviction.
 
 [![Crates.io](https://img.shields.io/crates/v/pulse_map.svg)](https://crates.io/crates/pulse_map)
 [![Docs](https://docs.rs/pulse_map/badge.svg)](https://docs.rs/pulse_map)
+[![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/pulse-map/)
 [Guide](https://ddsha441981.github.io/pulse_map/) ·
 [Changelog](CHANGELOG.md) · [Benchmark methodology](evaluation/README.md)
 
