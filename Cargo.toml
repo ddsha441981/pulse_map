@@ -23,6 +23,7 @@ categories = ["data-structures", "caching", "no-std", "concurrency"]
 exclude = [
     ".idea/",
     "*.out",
+    "assets/",
     "evaluation/",
     "examples/production_suite_test.rs",
     "examples/quality_and_readheavy.rs",
